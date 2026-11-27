@@ -1,11 +1,15 @@
-// Hero — CREAT slot-machine roll (Text morph via Translate Y in a mask).
-// Chain keeps R·E·A anchored; only the first and last glyph change:
-// CREAT → DREAM → GREAT → BREAK → CREAT
+// Hero — CREAT rolling text (ref: "Rolling text animation", Video_Project_5).
+// Every glyph sits in the yellow mask with its next state stacked tight
+// underneath (pitch = cap height + a hairline). A roll moves all five glyphs
+// up one full turn as a left→right stagger wave, so mid-roll each column shows
+// the bottom of the old glyph above the top of the new one.
+// Unchanged glyphs roll back into themselves; changed ones land on the new letter.
+// Chain keeps R·E·A anchored: CREAT → DREAM → GREAT → BREAK → CREAT
 const WORDS = ['CREAT', 'DREAM', 'GREAT', 'BREAK'];
-const POOL = 'ABCDEFGHIJKLMNOPRSTUVWXYZ';
 const HOLD = 1.8; // seconds a word stays readable
-const SPIN = 0.95; // seconds per spin
-const STAGGER = 0.08;
+const ROLL = 1.0; // seconds per glyph turn
+const STAGGER = 0.07; // wave delay between glyphs
+const PITCH = { m: 705, l: 903 }; // design px: cap 691 / 889 + 14 seam
 
 export function initHero(ctx) {
   const { gsap, reduced } = ctx;
@@ -15,7 +19,7 @@ export function initHero(ctx) {
     const strip = document.createElement('span');
     strip.className = 'slot__strip';
     el.appendChild(strip);
-    return { el, strip, pitch: el.dataset.size === 'l' ? 940 : 760 };
+    return { el, strip, pitch: PITCH[el.dataset.size] };
   });
 
   const glyph = (ch, row) => `<span class="slot__glyph" style="--row:${row}">${ch}</span>`;
@@ -28,32 +32,25 @@ export function initHero(ctx) {
 
   if (reduced) return;
 
-  // Intro: letters rise into the yellow box
-  gsap.from(slots.map((s) => s.strip), {
-    y: (i) => slots[i].pitch * ctx.u(),
-    duration: 1.2,
-    ease: 'expo.out',
-    stagger: 0.07,
-    delay: 0.15,
-  });
-
-  const randomLetters = (avoid, n) => {
-    const out = [];
-    while (out.length < n) {
-      const c = POOL[Math.floor(Math.random() * POOL.length)];
-      if (!avoid.includes(c) && !out.includes(c)) out.push(c);
+  // Intro: first word rolls in from below with the same wave
+  gsap.fromTo(
+    slots.map((s) => s.strip),
+    { y: (i) => slots[i].pitch * ctx.u() },
+    {
+      y: 0,
+      duration: 1.2,
+      ease: 'power3.inOut',
+      stagger: STAGGER,
+      delay: 0.2,
     }
-    return out;
-  };
+  );
 
-  const spin = (s, target, delay) => {
-    const n = 2 + Math.round(Math.random()); // 2–3 random letters before landing
-    const seq = [s.current, ...randomLetters([s.current, target], n), target];
-    s.strip.innerHTML = seq.map((c, i) => glyph(c, i)).join('');
+  const roll = (s, target, delay) => {
+    s.strip.innerHTML = glyph(s.current, 0) + glyph(target, 1);
     gsap.set(s.strip, { y: 0 });
     return gsap.to(s.strip, {
-      y: () => -(seq.length - 1) * s.pitch * ctx.u(),
-      duration: SPIN + n * 0.08,
+      y: () => -s.pitch * ctx.u(),
+      duration: ROLL,
       ease: 'power3.inOut',
       delay,
       onComplete: () => setLetter(s, target),
@@ -61,29 +58,18 @@ export function initHero(ctx) {
   };
 
   let index = 0;
-  let timer = null;
   let visible = true;
-
   const next = () => {
     if (!visible || document.hidden) {
-      timer = gsap.delayedCall(0.5, next);
+      gsap.delayedCall(0.5, next);
       return;
     }
-    const from = WORDS[index];
     index = (index + 1) % WORDS.length;
     const to = WORDS[index];
-    let k = 0;
-    let longest = 0;
-    for (let i = 0; i < 5; i++) {
-      if (from[i] !== to[i]) {
-        const tw = spin(slots[i], to[i], k * STAGGER);
-        longest = Math.max(longest, tw.duration() + tw.delay());
-        k++;
-      }
-    }
-    timer = gsap.delayedCall(longest + HOLD, next);
+    slots.forEach((s, i) => roll(s, to[i], i * STAGGER));
+    gsap.delayedCall(ROLL + STAGGER * (slots.length - 1) + HOLD, next);
   };
-  timer = gsap.delayedCall(1.5 + HOLD * 0.6, next);
+  gsap.delayedCall(1.4 + HOLD, next);
 
   new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.05 }).observe(box);
 

@@ -171,8 +171,8 @@ html.lenis, html.lenis body { height: auto; }
   line-height: calc(var(--lh) * var(--px));
   top: calc((var(--gy) + 0.32 * var(--fs) - var(--lh) / 2 + var(--row) * var(--pitch)) * var(--px));
 }
-.slot[data-size='m'] { --pitch: 760; }
-.slot[data-size='l'] { --pitch: 940; }
+.slot[data-size='m'] { --pitch: 705; }
+.slot[data-size='l'] { --pitch: 903; }
 
 /* ---------- break ---------- */
 .brk { background: var(--ink); z-index: 3; }
