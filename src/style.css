@@ -161,7 +161,7 @@ html.lenis, html.lenis body { height: auto; }
   font-family: 'Smooch Sans', sans-serif; font-weight: 800; color: var(--ink);
 }
 .slot { position: absolute; left: calc(var(--x) * var(--px)); top: 0; }
-.slot__strip { position: relative; will-change: transform; }
+.slot__strip { display: block; position: relative; will-change: transform; }
 .slot__glyph { position: absolute; left: 0; display: block; }
 /* m = 1114.353 / 1724.177, top -64 · l = 1433.525 / 2218.015, top -27 */
 .slot[data-size='m'] .slot__glyph { --fs: 1114.353; --lh: 1724.177; --gy: -64; }
