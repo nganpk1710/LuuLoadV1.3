@@ -1,9 +1,10 @@
 // Last CTA — ref wonjyou.studio "LET'S HAVE A CHAT".
 // 1. On enter, the phrase reveals as one centred stack (Last CTA_01), lines rising
 //    in their masks 0.1s apart.
-// 2. The section pins (fixed) while the whole block is in view; 1s later the four
-//    words travel out to the staggered layout (Last CTA_02). Scrolling back above
-//    the pin gathers them again.
+// 2. As soon as the centred stack is in view, it holds for 0.8s and then the four
+//    words travel out to the staggered layout (Last CTA_02) on their own — no
+//    further scrolling needed. The section also pins briefly so it reads as fixed.
+//    Scrolling back above the section gathers them again.
 // 3. Contacts slide in once the words have spread.
 export function initCTA(ctx) {
   const { gsap, ScrollTrigger, reduced } = ctx;
@@ -42,7 +43,7 @@ export function initCTA(ctx) {
   let spread = false;
   const open = () => {
     timer?.kill();
-    timer = gsap.delayedCall(1, () => {
+    timer = gsap.delayedCall(0.8, () => {
       spread = true;
       spreadTo();
       gsap.to(contacts, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1, delay: 0.6, overwrite: 'auto' });
@@ -56,15 +57,19 @@ export function initCTA(ctx) {
     gsap.to(contacts, { autoAlpha: 0, y: 24 * u(), duration: 0.3, overwrite: 'auto' });
   };
 
+  // auto-spread: fires when the stack is on screen, independent of the pin
+  ScrollTrigger.create({
+    trigger: sec,
+    start: 'top 30%',
+    onEnter: open,
+    onLeaveBack: close,
+  });
   ScrollTrigger.create({
     trigger: sec,
     start: () => (sec.offsetHeight <= window.innerHeight ? 'top top' : 'center center'),
-    end: () => '+=' + window.innerHeight * 0.9,
+    end: () => '+=' + window.innerHeight * 0.6,
     pin: true,
     anticipatePin: 1,
     invalidateOnRefresh: true,
-    onEnter: open,
-    onEnterBack: () => {},
-    onLeaveBack: close,
   });
 }
