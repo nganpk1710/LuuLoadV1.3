@@ -21,7 +21,7 @@ export function initCommunity(ctx) {
       const dir = +t.parentElement.dataset.dir;
       const tw = reduced
         ? null
-        : gsap.fromTo(t, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration: 14, ease: 'none', repeat: -1, paused: true });
+        : gsap.fromTo(t, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration: 24, ease: 'none', repeat: -1, paused: true });
       return tw;
     });
   });

@@ -108,20 +108,23 @@ html.lenis, html.lenis body { height: auto; }
 .hdr__nav a { display: block; height: calc(0.62 * 32 * var(--px)); position: relative; top: calc((0.32 * 32 - 15) * var(--px)); }
 .hdr__cta { position: absolute !important; left: calc(1731 * var(--px)); top: calc(43.04 * var(--px)); }
 
-/* roll text (menu) */
-.roll { white-space: pre; }
-.roll .ch { display: inline-block; vertical-align: top; height: calc(30 * var(--px)); clip-path: inset(calc(-7 * var(--px)) -2px 0 -2px); }
+/* roll text (menu, footer links, CTA contacts) — sizes in em so it scales with any font size.
+   --rh = visible row height, --rs = distance to the duplicate glyph (must exceed --rh). */
+.roll { white-space: pre; --rh: 0.9375em; --rs: 1.3125em; }
+.roll .ch { display: inline-block; vertical-align: top; height: var(--rh); clip-path: inset(-0.22em -2px 0 -2px); }
 .roll .ch > i {
   display: block; font-style: normal;
   transition: transform 0.26s var(--ease-out);
   transition-delay: calc(var(--i) * 18ms);
-  text-shadow: 0 calc(42 * var(--px)) 0 currentColor;
+  text-shadow: 0 var(--rs) 0 currentColor;
 }
 .roll:hover .ch > i, .roll:focus-visible .ch > i {
-  transform: translateY(calc(-42 * var(--px)));
+  transform: translateY(calc(-1 * var(--rs)));
   transition-delay: calc(var(--i) * 18ms);
 }
 .roll:not(:hover) .ch > i { transition-delay: calc((var(--n) - var(--i)) * 14ms); }
+.ftr__link.roll { --rh: 1em; --rs: 1.4em; }
+.cta__v.roll { --rh: 1.125em; --rs: 1.5em; }
 
 /* ---------- roll pill (slush) ---------- */
 .pill {
@@ -295,6 +298,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .ftr__col--tight .ftr__link { margin-bottom: calc(32 * var(--px)) !important; }
 .ftr__link:hover { color: var(--yellow); }
+.ftr__col--tight .ftr__link.roll { margin-bottom: calc(32 * var(--px)) !important; }
 .ftr__bottom { position: absolute; left: calc(32 * var(--px)); top: calc(786 * var(--px)); width: calc(501 * var(--px)); height: calc(69 * var(--px)); z-index: 2; }
 .ftr__mark { position: absolute; left: 0; top: 0; width: calc(84 * var(--px)); height: calc(69 * var(--px)); color: var(--yellow-logo); }
 .ftr__mark svg { width: 100%; height: 100%; }
