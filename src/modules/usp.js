@@ -13,7 +13,7 @@ const KEEP_TO = 94;
 const CARDS_OUT = -567; // Figma 03: cards' top
 const COMMUNITY_ENTER = 330; // Figma 02 adapted to a 16:9 viewport: COMMUNITY sits under the cards
 const CARDS_LIFT = 50; // cards' top while COMMUNITY enters (Figma 02 frame is taller than 1080)
-const BG_MARK = 0.5; // progress where the chapter colour flips
+const BG_MARK = 0.535; // progress where the chapter colour flips
 const INK = '#000000';
 const PAPER = '#ffffff';
 
@@ -55,8 +55,9 @@ export function initUSP(ctx) {
       duration: 0.19, ease: 'power2.inOut', stagger: 0.01,
     }, 0.28);
   // Beat 4 · .54 → .64 — COMMUNITY rises to the Figma-02 spot
-  tl.to(layer, { y: () => COMMUNITY_ENTER * u(), duration: 0.1, ease: 'power2.out' }, 0.54)
-    .to(cards, { y: (i) => (CARDS_LIFT - STACK_TOP[i]) * u(), duration: 0.1, ease: 'power2.out' }, 0.54);
+  // cards lift first, then the colour flips (BG_MARK), then COMMUNITY rises underneath
+  tl.to(cards, { y: (i) => (CARDS_LIFT - STACK_TOP[i]) * u(), duration: 0.05, ease: 'power2.inOut' }, 0.48)
+    .to(layer, { y: () => COMMUNITY_ENTER * u(), duration: 0.09, ease: 'power2.out' }, 0.555);
   // Beat 5 · .66 → .78 — cards (and the invisible title) leave, COMMUNITY to centre
   tl.to(cards, { y: (i) => (CARDS_OUT - 150 - STACK_TOP[i]) * u(), duration: 0.11, ease: 'power2.in', stagger: 0.01 }, 0.65)
     .to(keep, { y: () => (KEEP_TO - KEEP_FROM + CARDS_OUT - FINAL.top) * u(), duration: 0.11, ease: 'power2.in' }, 0.65)

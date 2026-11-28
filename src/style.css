@@ -367,3 +367,20 @@ html.lenis, html.lenis body { height: auto; }
   .ucard:nth-of-type(3) { left: calc(1294 * var(--px)); }
 }
 @media (prefers-reduced-motion: reduce) { .echo { display: none; } .usp { background: var(--ink); } }
+
+/* ---------- last CTA (Figma Last CTA_02) ---------- */
+.cta { color: var(--white); }
+.cta [data-cta-word] { will-change: transform; }
+.cta__contacts {
+  position: absolute; left: calc(32 * var(--px)); top: calc(1081 * var(--px));
+  width: calc(597 * var(--px)); display: flex; justify-content: space-between;
+}
+.cta__contacts li { width: calc(162 * var(--px)); display: flex; flex-direction: column; }
+.cta__k { display: block; height: calc(10 * var(--px)); margin-bottom: calc(16 * var(--px)); }
+.cta__v { display: block; position: relative; width: max-content; }
+.cta__v::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: calc(-6 * var(--px)); height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.25s var(--ease-out);
+}
+.cta__v:hover { color: var(--yellow); }
+.cta__v:hover::after { transform: scaleX(1); transform-origin: left; }

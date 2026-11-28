@@ -17,6 +17,7 @@ import { initBreak } from './modules/break.js';
 import { initProjects } from './modules/projects.js';
 import { initUSP } from './modules/usp.js';
 import { initCommunity } from './modules/community.js';
+import { initCTA } from './modules/cta.js';
 import { initReveals } from './modules/reveals.js';
 import { initFooter } from './modules/footer.js';
 
@@ -63,6 +64,7 @@ async function boot() {
   initProjects(ctx);
   initUSP(ctx);
   initCommunity(ctx);
+  initCTA(ctx);
   initReveals(ctx);
   initFooter(ctx);
   setupAnchors();
