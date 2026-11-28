@@ -24,27 +24,24 @@ export function initPages(ctx) {
     marks.querySelectorAll('.amark--line').forEach((el) => (el.innerHTML = markSVG('line')));
     marks.querySelector('.amark--fill').innerHTML = markSVG('fill');
     if (!reduced) {
+      const all = [...marks.querySelectorAll('.amark')];
       const center = marks.querySelector('[data-amark-center]');
       const sides = [...marks.querySelectorAll('[data-amark-side]')];
-      const strokes = sides.flatMap((s) => [...s.querySelectorAll('path')]);
-      gsap.set(strokes, { strokeDasharray: 1, strokeDashoffset: 1 });
-      gsap.set(center, { scale: 0.7, autoAlpha: 0, transformOrigin: '50% 60%' });
-      // enter: centre mark pops, outlines draw themselves
+      const svgs = all.map((m) => m.querySelector('svg'));
+      // enter: each mark rises inside its own mask (reveal move up), centre first
+      gsap.set(svgs, { yPercent: 110 });
       ScrollTrigger.create({
-        trigger: marks.querySelector('.amark'),
-        start: 'top 80%',
+        trigger: all[0],
+        start: 'top 85%',
         once: true,
-        onEnter: () => {
-          gsap.to(center, { scale: 1, autoAlpha: 1, duration: 1, ease: 'back.out(1.6)' });
-          gsap.to(strokes, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.06, delay: 0.2 });
-        },
+        onEnter: () => gsap.to([svgs[1], svgs[0], svgs[2]], { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12 }),
       });
       // scroll: outlines drift outward, centre drifts slower (parallax)
       sides.forEach((s) =>
         gsap.fromTo(s, { x: 0 }, {
           x: () => +s.dataset.amarkSide * 120 * u(),
           ease: 'none',
-          scrollTrigger: { trigger: marks.querySelector('.amark'), start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: all[0], start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
         })
       );
       gsap.fromTo(center, { y: () => 60 * u() }, {
@@ -53,6 +50,30 @@ export function initPages(ctx) {
         scrollTrigger: { trigger: center, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
       });
     }
+  }
+
+  // ---------- About: keyword after DESIGN — ECOSYSTEM → CREATIVITY → PLAYFUL → TALENTED ----------
+  const kw = document.querySelector('[data-kw]');
+  if (kw && !reduced) {
+    const words = [...kw.children];
+    let i = 0;
+    const fit = (w) => (kw.style.width = `${w.offsetWidth}px`);
+    fit(words[0]);
+    gsap.set(words.slice(1), { yPercent: 105 });
+    words.forEach((w) => (w.style.transform = ''));
+    gsap.set(words.slice(1), { yPercent: 105 });
+    const HOLD = 2;
+    const step = () => {
+      const cur = words[i];
+      i = (i + 1) % words.length;
+      const next = words[i];
+      gsap.timeline({ onComplete: () => gsap.delayedCall(HOLD, step) })
+        .to(cur, { yPercent: -105, duration: 0.7, ease: 'expo.inOut' })
+        .fromTo(next, { yPercent: 105 }, { yPercent: 0, duration: 0.8, ease: 'expo.out' }, 0.3)
+        .to(kw, { width: next.offsetWidth, duration: 0.8, ease: 'expo.inOut' }, 0.1);
+    };
+    gsap.delayedCall(HOLD + 1.2, step);
+    window.addEventListener('resize', () => fit(words[i]));
   }
 
   // stagger lists (Discover… / Curiosity…)

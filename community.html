@@ -12,10 +12,10 @@
   <!-- @include header -->
 
   <main>
-    <section class="sec cpage" id="community" style="--H:1030" aria-label="Cộng đồng" data-cscatter>
+    <section class="sec cpage" id="community" aria-label="Cộng đồng" data-cscatter>
       <h1 class="sr-only">Cộng đồng sáng tạo đây</h1>
-      <div class="m cpage__title" style="--x:32;--y:844;--fs:240;--lh:190" data-reveal aria-hidden="true"><p class="t sm xb yellow">CỘNG ĐỒNG SÁNG TẠO ĐÂY</p></div>
-      <div class="cards cpage__stage">
+      <div class="m cpage__title" style="--x:32;--y:844;--fs:240;--lh:190" aria-hidden="true" data-ctitle><p class="t sm xb yellow">CỘNG ĐỒNG SÁNG TẠO ĐÂY</p></div>
+      <div class="cards cpage__stage" data-stage>
         <button type="button" class="card card--c" style="--x:30;--y:224;--cw:442;--ch:420;--c:#ba2025;z-index:5" data-card data-scatter="0" aria-pressed="false" aria-label="nghệ thuật &amp; chế tác">
           <span class="card__in">
             <span class="card__face card__front">
@@ -53,53 +53,88 @@
           </span>
         </button>
       </div>
-    </section>
-    <div class="gap" style="--H:284" aria-hidden="true"></div>
-    <section class="sec cdeck" style="--H:1326" aria-labelledby="cdeck-h" data-cdeck>
-      <h2 id="cdeck-h" class="sr-only">Bốn nhóm cộng đồng</h2>
-      <div class="cdeck__stack" aria-hidden="true">
-          <div class="card card--c card--deck" style="--x:0;--y:0;--cw:442;--ch:492;--c:#ba2025;z-index:5" data-deck-card="0">
-            <span class="card__in"><span class="card__face card__front">
-              <span class="t sm b card__no" style="--fs:48;--lh:48">(01)</span>
-              <span class="t sm b card__title" style="--fs:48;--lh:44;--w:220">NGHỆ THUẬT &amp; CHẾ TÁC</span>
-            </span></span>
-          </div>
-          <div class="card card--c card--deck" style="--x:0;--y:0;--cw:442;--ch:492;--c:#f9ee16;z-index:4" data-deck-card="1">
-            <span class="card__in"><span class="card__face card__front">
-              <span class="t sm b card__no" style="--fs:48;--lh:48">(02)</span>
-              <span class="t sm b card__title" style="--fs:48;--lh:44;--w:253">ĐỜI SỐNG &amp; PHONG VỊ</span>
-            </span></span>
-          </div>
-          <div class="card card--c card--deck" style="--x:0;--y:0;--cw:442;--ch:492;--c:#1964b0;z-index:3" data-deck-card="2">
-            <span class="card__in"><span class="card__face card__front">
-              <span class="t sm b card__no" style="--fs:48;--lh:48">(03)</span>
-              <span class="t sm b card__title" style="--fs:48;--lh:44;--w:208">DÒNG CHẢY &amp; CÕI THIÊNG</span>
-            </span></span>
-          </div>
-          <div class="card card--c card--deck" style="--x:0;--y:0;--cw:442;--ch:492;--c:#feba17;z-index:2" data-deck-card="3">
-            <span class="card__in"><span class="card__face card__front">
-              <span class="t sm b card__no" style="--fs:48;--lh:48">(04)</span>
-              <span class="t sm b card__title" style="--fs:48;--lh:44;--w:242">KIẾN TRÚC &amp; CẢNH QUAN</span>
-            </span></span>
-          </div>
-      </div>
-      <ol class="clist">
-          <li><button type="button" class="clist__item is-on" data-deck-item="0" aria-pressed="true" style="--y:752">
+      <h2 class="sr-only">Bốn nhóm cộng đồng</h2>
+      <ol class="clist" data-clist>
+        <li class="clist__row" data-row>
+          <button type="button" class="clist__head" aria-expanded="false" aria-controls="cl-p0" data-head>
             <span class="t sm b clist__no" style="--fs:24;--lh:24">01</span>
-            <span class="t sm clist__name" style="--fs:80;--lh:80">NGHỆ THUẬT &amp; CHẾ TÁC</span>
-          </button></li>
-          <li><button type="button" class="clist__item" data-deck-item="1" aria-pressed="false" style="--y:894">
+            <span class="t sm b clist__name" style="--fs:80;--lh:80">NGHỆ THUẬT &amp; CHẾ TÁC</span>
+          </button>
+          <div class="clist__panel" id="cl-p0" data-panel>
+            <div class="clist__body">
+              <span class="clist__m"><p class="gl md clist__desc">Mỹ thuật, thủ công truyền thống, chất liệu bản địa và niềm vui của sự tự tay chế tác.</p></span>
+              <span class="clist__m clist__m--cta"><a href="#" class="pill pill--light clist__cta" style="--w:164;--h:40" data-pill>KHÁM PHÁ</a></span>
+              <span class="clist__m clist__m--card" aria-hidden="true">
+                <span class="card card--c card--mini" style="--cw:443;--ch:391;--c:#ba2025">
+                  <span class="card__in"><span class="card__face card__front">
+                    <span class="t sm b card__no" style="--fs:20;--lh:20">(01)</span>
+                    <span class="t sm b card__title" style="--fs:32;--lh:32;--w:380">NGHỆ THUẬT &amp; CHẾ TÁC</span>
+                  </span></span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </li>
+        <li class="clist__row" data-row>
+          <button type="button" class="clist__head" aria-expanded="false" aria-controls="cl-p1" data-head>
             <span class="t sm b clist__no" style="--fs:24;--lh:24">02</span>
-            <span class="t sm clist__name" style="--fs:80;--lh:80">ĐỜI SỐNG &amp; PHONG VỊ</span>
-          </button></li>
-          <li><button type="button" class="clist__item" data-deck-item="2" aria-pressed="false" style="--y:1036">
+            <span class="t sm b clist__name" style="--fs:80;--lh:80">ĐỜI SỐNG &amp; PHONG VỊ</span>
+          </button>
+          <div class="clist__panel" id="cl-p1" data-panel>
+            <div class="clist__body">
+              <span class="clist__m"><p class="gl md clist__desc">Nếp sống thường ngày, ẩm thực, trang phục và những chi tiết làm nên hơi thở của một vùng đất.</p></span>
+              <span class="clist__m clist__m--cta"><a href="#" class="pill pill--light clist__cta" style="--w:164;--h:40" data-pill>KHÁM PHÁ</a></span>
+              <span class="clist__m clist__m--card" aria-hidden="true">
+                <span class="card card--c card--mini" style="--cw:443;--ch:391;--c:#f9ee16">
+                  <span class="card__in"><span class="card__face card__front">
+                    <span class="t sm b card__no" style="--fs:20;--lh:20">(02)</span>
+                    <span class="t sm b card__title" style="--fs:32;--lh:32;--w:380">ĐỜI SỐNG &amp; PHONG VỊ</span>
+                  </span></span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </li>
+        <li class="clist__row" data-row>
+          <button type="button" class="clist__head" aria-expanded="false" aria-controls="cl-p2" data-head>
             <span class="t sm b clist__no" style="--fs:24;--lh:24">03</span>
-            <span class="t sm clist__name" style="--fs:80;--lh:80">DÒNG CHẢY &amp; CÕI THIÊNG</span>
-          </button></li>
-          <li><button type="button" class="clist__item" data-deck-item="3" aria-pressed="false" style="--y:1178">
+            <span class="t sm b clist__name" style="--fs:80;--lh:80">DÒNG CHẢY &amp; CÕI THIÊNG</span>
+          </button>
+          <div class="clist__panel" id="cl-p2" data-panel>
+            <div class="clist__body">
+              <span class="clist__m"><p class="gl md clist__desc">Câu chuyện, tín ngưỡng, âm nhạc và những dòng chảy tâm linh kết nối chúng ta.</p></span>
+              <span class="clist__m clist__m--cta"><a href="#" class="pill pill--light clist__cta" style="--w:164;--h:40" data-pill>KHÁM PHÁ</a></span>
+              <span class="clist__m clist__m--card" aria-hidden="true">
+                <span class="card card--c card--mini" style="--cw:443;--ch:391;--c:#1964b0">
+                  <span class="card__in"><span class="card__face card__front">
+                    <span class="t sm b card__no" style="--fs:20;--lh:20">(03)</span>
+                    <span class="t sm b card__title" style="--fs:32;--lh:32;--w:380">DÒNG CHẢY &amp; CÕI THIÊNG</span>
+                  </span></span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </li>
+        <li class="clist__row" data-row>
+          <button type="button" class="clist__head" aria-expanded="false" aria-controls="cl-p3" data-head>
             <span class="t sm b clist__no" style="--fs:24;--lh:24">04</span>
-            <span class="t sm clist__name" style="--fs:80;--lh:80">KIẾN TRÚC &amp; CẢNH QUAN</span>
-          </button></li>
+            <span class="t sm b clist__name" style="--fs:80;--lh:80">KIẾN TRÚC &amp; CẢNH QUAN</span>
+          </button>
+          <div class="clist__panel" id="cl-p3" data-panel>
+            <div class="clist__body">
+              <span class="clist__m"><p class="gl md clist__desc">Kiến trúc, cảnh quan và những không gian lưu giữ ký ức.</p></span>
+              <span class="clist__m clist__m--cta"><a href="#" class="pill pill--light clist__cta" style="--w:164;--h:40" data-pill>KHÁM PHÁ</a></span>
+              <span class="clist__m clist__m--card" aria-hidden="true">
+                <span class="card card--c card--mini" style="--cw:443;--ch:391;--c:#feba17">
+                  <span class="card__in"><span class="card__face card__front">
+                    <span class="t sm b card__no" style="--fs:20;--lh:20">(04)</span>
+                    <span class="t sm b card__title" style="--fs:32;--lh:32;--w:380">KIẾN TRÚC &amp; CẢNH QUAN</span>
+                  </span></span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </li>
       </ol>
     </section>
     <div class="gap" style="--H:284" aria-hidden="true"></div>

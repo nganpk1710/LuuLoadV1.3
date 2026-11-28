@@ -157,23 +157,36 @@
 .cpage .card__title, .cdeck .card__title { top: auto; bottom: calc(64 * var(--px)); left: calc(46 * var(--px)); margin-top: 0; }
 .cpage .card__no, .cdeck .card__no { left: calc(46 * var(--px)); top: calc(62 * var(--px)); margin-top: 0; }
 
-/* ---------- Community page: deck + list ---------- */
-.cdeck { background: var(--ink); color: var(--white); }
-.cdeck__stack { position: absolute; left: calc(739 * var(--px)); top: calc(98 * var(--px)); width: calc(443 * var(--px)); height: calc(492 * var(--px)); perspective: calc(1800 * var(--px)); }
-.cdeck__stack .card { left: 0; top: 0; }
-.clist { list-style: none; margin: 0; padding: 0; }
-.clist__item {
-  position: absolute; left: calc(581 * var(--px)); top: calc(var(--y) * var(--px));
-  width: calc(884 * var(--px)); height: calc(60 * var(--px)); display: block; text-align: left; color: var(--white);
-  cursor: pointer;
-}
-.clist__no { position: absolute; left: 0; top: 0; margin-top: 0; font-weight: 700; opacity: .55; transition: opacity .3s; }
-.clist__name {
-  position: absolute; left: calc(167 * var(--px)); top: calc(-13 * var(--px)); margin-top: 0;
-  font-weight: 700; color: #8a8a8a; transition: color .35s, letter-spacing .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1);
-}
-.clist__item:hover .clist__name, .clist__item:focus-visible .clist__name { color: var(--white); transform: translateX(calc(16 * var(--px))); }
-.clist__item.is-on .clist__name { color: var(--white); font-weight: 800; }
-.clist__item.is-on .clist__no { opacity: 1; }
-.clist__item:focus-visible { outline: none; }
-.clist__item:focus-visible .clist__name { text-decoration: underline; text-underline-offset: .1em; text-decoration-thickness: .04em; }
+/* ---------- Community page: list (Figma 2882:949 / hover 2868:269) ---------- */
+/* Scene = part 1 (1030) + gap 284 + deck slot; list starts at 1314 + 752. */
+.cpage { height: auto; min-height: calc(1030 * var(--px)); padding-top: calc(2066 * var(--px)); padding-bottom: calc(200 * var(--px)); }
+.cpage__stage { height: calc(1030 * var(--px)); bottom: auto; }
+.clist { position: relative; list-style: none; margin: 0; padding: 0 0 0 calc(581 * var(--px)); }
+.clist__head { position: relative; display: block; width: calc(884 * var(--px)); height: calc(142 * var(--px)); text-align: left; color: var(--white); cursor: pointer; }
+.clist__no { position: absolute; left: 0; top: 0; margin-top: 0; transition: color .35s; }
+.clist__name { position: absolute; left: calc(167 * var(--px)); top: calc(-13 * var(--px)); margin-top: 0; transition: color .35s, transform .5s cubic-bezier(.2,.8,.2,1); }
+.clist.is-open .clist__row:not(.is-on) .clist__name, .clist.is-open .clist__row:not(.is-on) .clist__no { color: #3f3f3f; }
+.clist.is-open .clist__row:not(.is-on) .clist__head:hover .clist__name { color: #8a8a8a; }
+.clist__head:focus-visible { outline: none; }
+.clist__head:focus-visible .clist__name { text-decoration: underline; text-underline-offset: .1em; text-decoration-thickness: .04em; }
+.clist__panel { height: 0; overflow: hidden; }
+.clist__body { position: relative; height: calc(568 * var(--px)); }
+.clist__m { position: absolute; display: block; overflow: hidden; }
+.clist__m > * { display: block; }
+.clist__m:first-child { left: calc(167 * var(--px)); top: calc(4 * var(--px)); width: calc(376 * var(--px)); }
+.clist__desc { font-size: calc(24 * var(--px)); line-height: 1.42; color: var(--white); }
+.clist__m--cta { left: calc(174 * var(--px)); top: calc(355 * var(--px)); padding: calc(4 * var(--px)); margin: calc(-4 * var(--px)); }
+.clist__m--cta .pill { position: relative; }
+.clist__m--card { left: calc(867 * var(--px)); top: calc(4 * var(--px)); width: calc(443 * var(--px)); height: calc(391 * var(--px)); }
+.card--mini { position: relative; left: 0; top: 0; }
+.cpage .card--mini .card__no { left: calc(57 * var(--px)); top: calc(72 * var(--px)); }
+.cpage .card--mini .card__title { left: calc(57 * var(--px)); bottom: calc(68 * var(--px)); white-space: nowrap; }
+
+/* About: rotating keyword after DESIGN (reveal move up) */
+.kw { position: relative; display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; }
+.kw__w { display: inline-block; }
+.kw__w:not(:first-child) { position: absolute; left: 0; top: 0; }
+/* About marks: each mark is a mask, its svg rises inside it */
+.amark { clip-path: inset(-3%); }
+.cpage__stage { pointer-events: none; }
+.cpage__stage .card { pointer-events: auto; }
