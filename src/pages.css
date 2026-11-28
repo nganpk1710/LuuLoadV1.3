@@ -32,11 +32,13 @@
 .card--c .card__row { font-size: calc(80 * var(--px)); }
 
 /* ---------- Contact: hero ---------- */
-.chero { background: var(--ink); overflow: hidden; }
+.chero { background: var(--yellow); overflow: hidden; }
+.chero__t { color: var(--ink); }
+/* Figma 2860:2050: black outline mark, static */
 .chero__mark {
-  position: absolute; left: calc(728 * var(--px)); top: calc(-15 * var(--px));
-  width: calc(1441.74 * var(--px)); height: calc(1184 * var(--px));
-  color: rgba(255, 239, 0, 0.2); pointer-events: none; will-change: transform;
+  position: absolute; left: calc(681 * var(--px)); top: calc(-125 * var(--px));
+  width: calc(1488.74 * var(--px)); height: calc(1222.6 * var(--px));
+  color: var(--ink); pointer-events: none;
 }
 .chero__mark svg { width: 100%; height: 100%; overflow: visible; }
 
@@ -159,9 +161,10 @@
 
 /* ---------- Community page: list (Figma 2882:949 / hover 2868:269) ---------- */
 /* Scene = part 1 (1030) + gap 284 + deck slot; list starts at 1314 + 752. */
-.cpage { height: auto; min-height: calc(1030 * var(--px)); padding-top: calc(2066 * var(--px)); padding-bottom: calc(200 * var(--px)); }
+/* list area is one fixed section (Figma 2868:269, 1304 tall, list top 130): opening a group never grows the page */
+.cpage { height: auto; min-height: calc(1030 * var(--px)); padding-top: calc(2066 * var(--px)); padding-bottom: calc(130 * var(--px)); }
 .cpage__stage { height: calc(1030 * var(--px)); bottom: auto; }
-.clist { position: relative; list-style: none; margin: 0; padding: 0 0 0 calc(581 * var(--px)); }
+.clist { position: relative; list-style: none; margin: 0; padding: 0 0 0 calc(581 * var(--px)); height: calc(1174 * var(--px)); }
 .clist__head { position: relative; display: block; width: calc(884 * var(--px)); height: calc(142 * var(--px)); text-align: left; color: var(--white); cursor: pointer; }
 .clist__no { position: absolute; left: 0; top: 0; margin-top: 0; transition: color .35s; }
 .clist__name { position: absolute; left: calc(167 * var(--px)); top: calc(-13 * var(--px)); margin-top: 0; transition: color .35s, transform .5s cubic-bezier(.2,.8,.2,1); }
@@ -190,3 +193,9 @@
 .amark { clip-path: inset(-3%); }
 .cpage__stage { pointer-events: none; }
 .cpage__stage .card { pointer-events: auto; }
+
+/* header over a yellow hero (Contact) */
+.hdr.is-light:not(.is-solid) .hdr__logo img { filter: brightness(0); }
+.hdr.is-light:not(.is-solid) .hdr__nav { color: var(--ink); }
+.hdr.is-light:not(.is-solid) .hdr__cta .pill__front { background: var(--ink); color: var(--white); }
+.hdr.is-light:not(.is-solid) .hdr__cta .pill__back { background: var(--white); color: var(--ink); }

@@ -90,20 +90,18 @@ export function initPages(ctx) {
     });
 
   // ---------- Contact hero: ghost mark ----------
+  // Contact hero (Figma 2860:2050): yellow, static black outline mark, dark header on top
   const ghost = document.querySelector('[data-chero-mark]');
   if (ghost) {
-    ghost.innerHTML = markSVG('ghost');
-    if (!reduced) {
-      const p = ghost.querySelectorAll('path');
-      gsap.set(p, { strokeDasharray: 1, strokeDashoffset: 1 });
-      gsap.to(p, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', stagger: 0.12, delay: 0.3 });
-      gsap.to(ghost, {
-        y: () => 180 * u(),
-        rotation: 4,
-        ease: 'none',
-        scrollTrigger: { trigger: ghost.parentElement, start: 'top top', end: 'bottom top', scrub: 0.6 },
-      });
-    }
+    ghost.innerHTML = markSVG('line');
+    const hdr = document.querySelector('[data-hdr]');
+    ScrollTrigger.create({
+      trigger: ghost.parentElement,
+      start: 'top bottom',
+      end: () => `bottom ${hdr.offsetHeight}px`,
+      toggleClass: { targets: hdr, className: 'is-light' },
+      invalidateOnRefresh: true,
+    });
   }
 
   initForm(ctx);

@@ -91,8 +91,6 @@ function initList({ gsap, ScrollTrigger, reduced, u }, sec) {
   const rows = [...list.querySelectorAll('[data-row]')];
   let open = null;
   let leaveT = null;
-  let refreshT = null;
-  const refresh = () => { clearTimeout(refreshT); refreshT = setTimeout(() => ScrollTrigger.refresh(), 120); };
 
   const parts = (row) => [...row.querySelectorAll('.clist__m > *')];
   rows.forEach((row) => !reduced && gsap.set(parts(row), { yPercent: 105 }));
@@ -103,7 +101,7 @@ function initList({ gsap, ScrollTrigger, reduced, u }, sec) {
     row.querySelector('[data-head]').setAttribute('aria-expanded', 'false');
     if (reduced) { panel.style.height = '0px'; return; }
     gsap.to(parts(row), { yPercent: 105, duration: 0.35, ease: 'power2.in', overwrite: true });
-    gsap.to(panel, { height: 0, duration: 0.6, ease: 'expo.inOut', delay: 0.1, overwrite: true, onComplete: refresh });
+    gsap.to(panel, { height: 0, duration: 0.6, ease: 'expo.inOut', delay: 0.1, overwrite: true });
   };
   const show = (row) => {
     clearTimeout(leaveT);
@@ -115,7 +113,7 @@ function initList({ gsap, ScrollTrigger, reduced, u }, sec) {
     row.classList.add('is-on');
     row.querySelector('[data-head]').setAttribute('aria-expanded', 'true');
     if (reduced) { panel.style.height = 'auto'; return; }
-    gsap.to(panel, { height: 'auto', duration: 0.7, ease: 'expo.inOut', overwrite: true, onComplete: refresh });
+    gsap.to(panel, { height: 'auto', duration: 0.7, ease: 'expo.inOut', overwrite: true });
     gsap.to(parts(row), { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay: 0.25, overwrite: true });
   };
   const closeAll = () => {
