@@ -16,7 +16,6 @@ import { initHero } from './modules/hero.js';
 import { initBreak } from './modules/break.js';
 import { initProjects } from './modules/projects.js';
 import { initUSP } from './modules/usp.js';
-import { initCommunityBreak } from './modules/communityBreak.js';
 import { initCommunity } from './modules/community.js';
 import { initReveals } from './modules/reveals.js';
 import { initFooter } from './modules/footer.js';
@@ -63,7 +62,6 @@ async function boot() {
   initBreak(ctx);
   initProjects(ctx);
   initUSP(ctx);
-  initCommunityBreak(ctx);
   initCommunity(ctx);
   initReveals(ctx);
   initFooter(ctx);
