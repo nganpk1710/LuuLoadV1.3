@@ -9,7 +9,7 @@ const WORDS = ['CREAT', 'DREAM', 'GREAT', 'BREAK'];
 const HOLD = 1.8; // seconds a word stays readable
 const ROLL = 1.2; // seconds per glyph turn
 const STAGGER = 0.08; // wave delay between glyphs
-const PITCH = { m: 705, l: 903 }; // design px: cap 691 / 889 + 14 seam
+const PITCH = { m: 791, l: 1016 }; // design px: cap 777 / 1000 + seam
 
 export function initHero(ctx) {
   const { gsap, reduced } = ctx;

@@ -2,6 +2,9 @@ import '@fontsource/smooch-sans/700.css';
 import '@fontsource/smooch-sans/800.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/be-vietnam-pro/800.css';
 import './style.css';
 
 import gsap from 'gsap';
@@ -12,6 +15,7 @@ import { initUI } from './modules/ui.js';
 import { initHero } from './modules/hero.js';
 import { initBreak } from './modules/break.js';
 import { initProjects } from './modules/projects.js';
+import { initUSP } from './modules/usp.js';
 import { initCommunityBreak } from './modules/communityBreak.js';
 import { initCommunity } from './modules/community.js';
 import { initReveals } from './modules/reveals.js';
@@ -58,6 +62,7 @@ async function boot() {
   initHero(ctx);
   initBreak(ctx);
   initProjects(ctx);
+  initUSP(ctx);
   initCommunityBreak(ctx);
   initCommunity(ctx);
   initReveals(ctx);
