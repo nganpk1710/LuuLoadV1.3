@@ -47,14 +47,15 @@ export function initCommunity(ctx) {
   // Cards enter
   gsap.set(cards, { y: 120 * ctx.u(), autoAlpha: 0 });
   ScrollTrigger.create({
-    trigger: sec.querySelector('.cards'),
-    start: () => `top+=${560 * ctx.u()} 88%`,
+    trigger: cards[0],
+    start: 'top 92%',
     once: true,
     onEnter: () => gsap.to(cards, { y: 0, autoAlpha: 1, duration: 0.9, ease: 'expo.out', stagger: 0.1 }),
   });
 
   // Brand mark pops in with a small spin
   const mark = sec.querySelector('[data-mark]');
+  if (!mark) return;
   gsap.set(mark, { scale: 0.4, rotation: -30, autoAlpha: 0 });
   ScrollTrigger.create({
     trigger: sec,

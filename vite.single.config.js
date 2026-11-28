@@ -1,3 +1,10 @@
+// Offline build: one self-contained HTML per page (PAGE=about npx vite build -c vite.single.config.js)
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
-export default defineConfig({ base: './', plugins: [viteSingleFile()], build: { outDir: 'dist-single', assetsInlineLimit: 100000000 } });
+import { partials, pages } from './vite.config.js';
+const page = process.env.PAGE || 'index';
+export default defineConfig({
+  base: './',
+  plugins: [partials(), viteSingleFile()],
+  build: { outDir: `dist-single/${page}`, emptyOutDir: true, assetsInlineLimit: 100000000, rollupOptions: { input: pages[page] } },
+});

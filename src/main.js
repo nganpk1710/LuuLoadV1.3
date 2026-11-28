@@ -3,9 +3,11 @@ import '@fontsource/smooch-sans/800.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
 import '@fontsource/be-vietnam-pro/800.css';
 import './style.css';
+import './pages.css';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -20,6 +22,7 @@ import { initCommunity } from './modules/community.js';
 import { initCTA } from './modules/cta.js';
 import { initReveals } from './modules/reveals.js';
 import { initFooter } from './modules/footer.js';
+import { initPages } from './modules/pages.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,11 +42,12 @@ function setupScroll() {
 }
 
 function setupAnchors() {
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+  const here = (p) => p.replace(/\/(index\.html)?$/, '/').replace(/\/index\.html$/, '/');
+  document.querySelectorAll('a[href*="#"]').forEach((a) => {
     a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      if (id.length < 2) return;
-      const el = document.querySelector(id);
+      const url = new URL(a.getAttribute('href'), location.href);
+      if (!url.hash || url.hash.length < 2 || here(url.pathname) !== here(location.pathname)) return;
+      const el = document.querySelector(url.hash);
       if (!el) return;
       e.preventDefault();
       // pinned sections live inside pin-spacers: scroll to the spacer when present
@@ -52,6 +56,14 @@ function setupAnchors() {
       else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     });
   });
+  // arriving from another page with a hash (e.g. about → index.html#projects)
+  if (location.hash.length > 1) {
+    const el = document.querySelector(location.hash);
+    if (el) requestAnimationFrame(() => {
+      const target = el.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el;
+      ctx.lenis ? ctx.lenis.scrollTo(target, { immediate: true }) : target.scrollIntoView();
+    });
+  }
 }
 
 async function boot() {
@@ -66,6 +78,7 @@ async function boot() {
   initCommunity(ctx);
   initCTA(ctx);
   initReveals(ctx);
+  initPages(ctx);
   initFooter(ctx);
   setupAnchors();
   ScrollTrigger.refresh();

@@ -8,19 +8,8 @@
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="./svg/favicon.svg" type="image/svg+xml" />
 </head>
-<body>
-  <!-- ============ HEADER ============ -->
-  <header class="hdr" data-hdr>
-    <a class="hdr__logo" href="#top" aria-label="Lưu Load — trang chủ">
-      <img src="./svg/logo.svg" alt="" width="179" height="47" />
-    </a>
-    <nav class="hdr__nav" aria-label="Chính">
-      <a href="#projects" class="roll" data-roll>CÁC DỰ ÁN</a>
-      <a href="#community" class="roll" data-roll>CỘNG ĐỒNG</a>
-      <a href="#connect" class="roll" data-roll>VỀ CHÚNG TÔI</a>
-    </nav>
-    <a href="#connect" class="pill pill--light hdr__cta" style="--w:164;--h:40" data-pill>KẾT NỐI NGAY</a>
-  </header>
+<body data-page="home">
+  <!-- @include header -->
 
   <main id="top">
     <!-- ============ HERO ============ -->
@@ -213,41 +202,7 @@
     </section>
   </main>
 
-  <!-- ============ FOOTER (physics playground) ============ -->
-  <footer class="sec ftr" style="--H:900" data-footer>
-    <div class="ftr__world" data-world aria-hidden="true"></div>
-    <p class="sr-only">Lưu Load</p>
-
-    <div class="ftr__cols" data-ftr-block>
-      <div class="ftr__col" style="--x:32">
-        <p class="t in rg upper ftr__label">EXPLORE</p>
-        <a class="t sm b ftr__link roll" data-roll href="#connect">VỀ TỤI MÌNH</a>
-        <a class="t sm b ftr__link roll" data-roll href="#projects">CÁC DỰ ÁN</a>
-        <a class="t sm b ftr__link roll" data-roll href="#community">CỘNG ĐỒNG</a>
-      </div>
-      <div class="ftr__col" style="--x:221">
-        <p class="t in rg upper ftr__label">CONNECT</p>
-        <a class="t sm b ftr__link roll" data-roll href="#connect">KẾT NỐI NGAY</a>
-        <a class="t sm b ftr__link roll" data-roll href="#connect">PROMOTE YOUR BRAN</a>
-      </div>
-      <div class="ftr__col ftr__col--tight" style="--x:432">
-        <p class="t in rg upper ftr__label">SOCIAL</p>
-        <a class="t sm b ftr__link roll" data-roll href="https://facebook.com" target="_blank" rel="noopener">FACEBOOK</a>
-        <a class="t sm b ftr__link roll" data-roll href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
-        <a class="t sm b ftr__link roll" data-roll href="https://behance.net" target="_blank" rel="noopener">BEHANCE</a>
-      </div>
-    </div>
-
-    <div class="ftr__bottom" data-ftr-block>
-      <span class="ftr__mark" data-mark-foot></span>
-      <p class="t in rg upper ftr__copy" style="--x:157">© 2026 LƯULOAD</p>
-      <p class="t in rg upper ftr__copy" style="--x:296">· ALL RIGHT RESERVED ·</p>
-      <a class="in rg upper ftr__legal" style="--x:158" href="#">PRIVACY POLICY</a>
-      <a class="in rg upper ftr__legal" style="--x:284" href="#">TERM OF USE</a>
-      <a class="in rg upper ftr__legal" style="--x:399" href="#">COOKIE POLICY</a>
-    </div>
-    <p class="ftr__hint in rg upper" data-hint>Kéo, ném, đẩy chữ thử xem ↗</p>
-  </footer>
+  <!-- @include footer -->
 
   <script type="module" src="./src/main.js"></script>
 </body>

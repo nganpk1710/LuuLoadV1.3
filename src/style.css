@@ -376,7 +376,7 @@ html.lenis, html.lenis body { height: auto; }
 .cta { color: var(--white); }
 .cta [data-cta-word] { will-change: transform; }
 .cta__contacts {
-  position: absolute; left: calc(32 * var(--px)); top: calc(1081 * var(--px));
+  position: absolute; left: calc(32 * var(--px)); top: calc(var(--cy, 1081) * var(--px));
   width: calc(597 * var(--px)); display: flex; justify-content: space-between;
 }
 .cta__contacts li { width: calc(162 * var(--px)); display: flex; flex-direction: column; }
