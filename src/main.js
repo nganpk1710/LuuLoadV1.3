@@ -23,6 +23,7 @@ import { initCTA } from './modules/cta.js';
 import { initReveals } from './modules/reveals.js';
 import { initFooter } from './modules/footer.js';
 import { initPages } from './modules/pages.js';
+import { initCommunityPage } from './modules/communityPage.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -76,6 +77,7 @@ async function boot() {
   initProjects(ctx);
   initUSP(ctx);
   initCommunity(ctx);
+  initCommunityPage(ctx);
   initCTA(ctx);
   initReveals(ctx);
   initPages(ctx);

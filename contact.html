@@ -32,36 +32,58 @@
       </div>
 
       <form class="cform__card" data-form novalidate data-fade>
-        <ol class="cform__steps" aria-label="Tiến trình">
+        <ol class="cform__steps" data-chips aria-label="Tiến trình">
           <li class="cform__chip is-on" data-chip="1">Step 1 of 2 · Personal Info</li>
           <li class="cform__sep" aria-hidden="true">›</li>
-          <li class="cform__chip" data-chip="2">Step 2 of 2 · Your Idea</li>
+          <li class="cform__chip" data-chip="2">Step 2 of 2 · Project Info</li>
         </ol>
 
-        <div class="cform__step" data-step="1">
-          <div class="cform__group" role="group" aria-labelledby="cf-g1">
-            <p id="cf-g1" class="t sm xb yellow cform__h" style="--fs:24;--lh:24">PURPOSE OF INQUIRY</p>
-            <div class="cform__opts">
-              <label class="cform__opt"><input type="radio" name="purpose" value="creatives" checked /><span class="cform__ico"><svg viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M8.14391 1.35938L10.2403 5.6065L14.9285 6.29174L11.5362 9.59581L12.3368 14.2636L8.14391 12.0586L3.95107 14.2636L4.75164 9.59581L1.35938 6.29174L6.04749 5.6065L8.14391 1.35938Z" stroke="currentColor" stroke-width="1.36" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sm sb">FOR CREATIVES</span></label>
-              <label class="cform__opt"><input type="radio" name="purpose" value="clients" /><span class="cform__ico"><svg viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M8.14391 1.35938L10.2403 5.6065L14.9285 6.29174L11.5362 9.59581L12.3368 14.2636L8.14391 12.0586L3.95107 14.2636L4.75164 9.59581L1.35938 6.29174L6.04749 5.6065L8.14391 1.35938Z" stroke="currentColor" stroke-width="1.36" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sm sb">FOR CLIENTS</span></label>
-            </div>
-          </div>
-          <div class="cform__group" role="group" aria-labelledby="cf-g2">
-            <p id="cf-g2" class="t sm xb yellow cform__h" style="--fs:24;--lh:24">TELL US SOME INFORMATIONS</p>
-            <div class="cform__fields">
-              <label class="cform__field"><span class="gl b">Full Name</span><input name="name" type="text" autocomplete="name" placeholder="e.g. Nguyễn Văn An" required /></label>
-              <label class="cform__field"><span class="gl b">Email</span><input name="email" type="email" autocomplete="email" placeholder="e.g. an.nguyen@gmail.com" required /></label>
-              <label class="cform__field"><span class="gl b cform__small">Social Contact Links (Facebook, Instagram, Behance, Zalo...)</span><input name="social" type="text" placeholder="https://instagram.com/yourhandle or @handle" /></label>
-            </div>
+        <div class="cform__group" role="radiogroup" aria-labelledby="cf-purpose">
+          <p id="cf-purpose" class="t sm xb yellow cform__h" style="--fs:32;--lh:32">PURPOSE OF INQUIRY</p>
+          <div class="cform__opts">
+            <label class="cform__opt"><input type="radio" name="purpose" value="creatives" checked /><span class="cform__ico"><svg viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M8.14391 1.35938L10.2403 5.6065L14.9285 6.29174L11.5362 9.59581L12.3368 14.2636L8.14391 12.0586L3.95107 14.2636L4.75164 9.59581L1.35938 6.29174L6.04749 5.6065L8.14391 1.35938Z" stroke="currentColor" stroke-width="1.36" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sm sb">FOR CREATIVES</span></label>
+            <label class="cform__opt"><input type="radio" name="purpose" value="clients" /><span class="cform__ico"><svg viewBox="0 0 17 17" fill="none" aria-hidden="true"><path d="M8.14391 1.35938L10.2403 5.6065L14.9285 6.29174L11.5362 9.59581L12.3368 14.2636L8.14391 12.0586L3.95107 14.2636L4.75164 9.59581L1.35938 6.29174L6.04749 5.6065L8.14391 1.35938Z" stroke="currentColor" stroke-width="1.36" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sm sb">FOR CLIENTS</span></label>
           </div>
         </div>
 
-        <div class="cform__step" data-step="2" hidden>
-          <div class="cform__group" role="group" aria-labelledby="cf-g3">
-            <p id="cf-g3" class="t sm xb yellow cform__h" style="--fs:24;--lh:24">SHARE YOUR IDEA</p>
-            <div class="cform__fields">
-              <label class="cform__field"><span class="gl b">Message</span><textarea name="message" rows="6" placeholder="Kể cho tụi mình nghe về ý tưởng, dự án hoặc câu hỏi của bạn…" required></textarea></label>
+        <!-- creatives · step 1 -->
+        <div class="cform__group cform__step" data-panel="creatives-1" role="group" aria-labelledby="cf-c1">
+          <p id="cf-c1" class="t sm xb yellow cform__h" style="--fs:32;--lh:32">TELL US SOME INFORMATIONS</p>
+          <div class="cform__fields">
+            <label class="cform__field"><span class="gl b">Full Name</span><input name="name" type="text" autocomplete="name" placeholder="e.g. Nguyễn Văn An" required /></label>
+            <label class="cform__field"><span class="gl b">Email</span><input name="email" type="email" autocomplete="email" placeholder="e.g. an.nguyen@gmail.com" required /></label>
+            <label class="cform__field"><span class="gl b cform__small">Social Contact Links (Facebook, Instagram, Behance, Zalo...)</span><input name="social" type="text" placeholder="https://instagram.com/yourhandle or @handle" /></label>
+          </div>
+        </div>
+
+        <!-- creatives · step 2 -->
+        <div class="cform__group cform__step" data-panel="creatives-2" role="group" aria-labelledby="cf-c2" hidden>
+          <p id="cf-c2" class="t sm xb yellow cform__h" style="--fs:32;--lh:32">TELL US SOME INFORMATIONS</p>
+          <div class="cform__fields">
+            <label class="cform__field"><span class="gl b">Project Name</span><input name="project" type="text" placeholder="e.g. Di sản Gốm Lái Thiêu qua góc nhìn đương đại" required /></label>
+            <div class="cform__field">
+              <span class="gl b" id="cf-up-l">Upload Project</span>
+              <label class="cform__drop" data-drop aria-labelledby="cf-up-l">
+                <input type="file" name="cover" accept="image/png,image/jpeg,image/webp" data-file />
+                <span class="cform__drop-ico"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 13V3m0 0L6 7m4-4 4 4M3 13v2.5A1.5 1.5 0 0 0 4.5 17h11a1.5 1.5 0 0 0 1.5-1.5V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="gl b cform__drop-t" data-drop-t>Drag and drop project cover here, or click to browse</span>
+                <span class="gl rg cform__drop-s" data-drop-s>Recommended: 1600x1200 PNG, JPG or WEBP (max 10MB)</span>
+                <img class="cform__preview" data-preview alt="" hidden />
+              </label>
             </div>
+            <label class="cform__field"><span class="gl b">Description</span><textarea name="description" rows="6" placeholder="Summarize your creative vision, the cultural references explored, and key design techniques..." required></textarea></label>
+            <label class="cform__field"><span class="gl b cform__small">Projects Link (Facebook, Instagram, Behance, Zalo...)</span><input name="link" type="url" placeholder="https://behance.net/gallery/... or portfolio URL" /></label>
+          </div>
+        </div>
+
+        <!-- clients · single step -->
+        <div class="cform__group cform__step" data-panel="clients" role="group" aria-labelledby="cf-cl" hidden>
+          <p id="cf-cl" class="t sm xb yellow cform__h" style="--fs:32;--lh:32">TELL US SOME INFORMATIONS</p>
+          <div class="cform__fields">
+            <label class="cform__field"><span class="gl b">Full Name</span><input name="cname" type="text" autocomplete="name" placeholder="e.g. Nguyễn Văn An" required /></label>
+            <label class="cform__field"><span class="gl b">Email</span><input name="cemail" type="email" autocomplete="email" placeholder="e.g. an.nguyen@company.vn" required /></label>
+            <label class="cform__field"><span class="gl b">Category</span><span class="cform__select"><select name="category" required><option value="" disabled selected>Chọn lĩnh vực bạn quan tâm</option><option>Nghệ thuật &amp; Chế tác</option><option>Đời sống &amp; Phong vị</option><option>Dòng chảy &amp; Cõi thiêng</option><option>Kiến trúc &amp; Cảnh quan</option><option>Khác</option></select><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label>
+            <label class="cform__field"><span class="gl b">Description</span><textarea name="brief" rows="6" placeholder="Tell us about your brand, the project and what kind of creatives you are looking for..." required></textarea></label>
           </div>
         </div>
 
@@ -71,8 +93,8 @@
         </div>
 
         <p class="cform__err gl md" data-err role="alert" hidden></p>
-        <div class="cform__actions">
-          <button type="button" class="cform__back gl b" data-back hidden>← Quay lại</button>
+        <div class="cform__actions" data-actions>
+          <button type="button" class="cform__back gl sb" data-back hidden>← Back to Step 1</button>
           <button type="submit" class="pill pill--light" style="--w:164;--h:40" data-pill data-submit>KẾT NỐI NGAY</button>
         </div>
       </form>

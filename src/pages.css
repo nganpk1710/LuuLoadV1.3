@@ -55,8 +55,10 @@
   position: absolute; left: calc(976 * var(--px)); top: calc(265 * var(--px));
   width: calc(755 * var(--px)); padding: calc(48 * var(--px));
   background: #0f0f0f; border-radius: calc(10 * var(--px));
-  display: flex; flex-direction: column; gap: calc(80 * var(--px));
+  display: flex; flex-direction: column; gap: calc(64 * var(--px));
 }
+.cform__card > .cform__steps { margin-bottom: calc(16 * var(--px)); }
+.cform__card > .cform__steps[hidden] { display: none; }
 .cform__steps { display: flex; align-items: center; gap: calc(8 * var(--px)); }
 .cform__chip {
   font: 500 calc(8 * var(--px)) / calc(12 * var(--px)) 'SVN-Gilroy', 'Be Vietnam Pro', sans-serif;
@@ -108,3 +110,70 @@
 .cform__back { font-size: calc(14 * var(--px)); color: #a6aea3; transition: color 0.2s; }
 .cform__back:hover { color: var(--white); }
 .cform__msg { font-size: calc(18 * var(--px)); line-height: 1.5; margin-top: calc(40 * var(--px)); color: #cfcfcf; }
+
+/* creatives step 2 + clients */
+.cform__group[hidden] { display: none; }
+.cform__step .cform__fields { gap: calc(22 * var(--px)); }
+.cform__field textarea { min-height: calc(154 * var(--px)); }
+.cform__drop {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(10 * var(--px));
+  min-height: calc(188 * var(--px)); padding: calc(24 * var(--px)); text-align: center; cursor: pointer;
+  background: #1b1b1b; border: 1px dashed #3a3a3a; border-radius: calc(4 * var(--px)); overflow: hidden;
+  transition: border-color .2s, background-color .2s;
+}
+.cform__drop:hover, .cform__drop.is-over { border-color: var(--yellow); background: #202020; }
+.cform__drop:has(input:focus-visible) { outline: 3px solid var(--white); outline-offset: 3px; }
+.cform__drop[aria-invalid='true'] { border-color: #ff5a4f; }
+.cform__drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.cform__drop-ico { display: grid; place-items: center; width: calc(44 * var(--px)); height: calc(44 * var(--px)); border-radius: 50%; background: #262626; color: var(--yellow); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.cform__drop:hover .cform__drop-ico, .cform__drop.is-over .cform__drop-ico { transform: translateY(calc(-4 * var(--px))); }
+.cform__drop-ico svg { width: calc(20 * var(--px)); height: calc(20 * var(--px)); }
+.cform__drop-t { font-size: calc(13 * var(--px)); line-height: 1.35; color: var(--white); }
+.cform__drop-s { font-size: calc(11 * var(--px)); line-height: 1.35; color: #7a7a7a; }
+.cform__preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.cform__drop.has-file .cform__drop-ico, .cform__drop.has-file .cform__drop-s { opacity: 0; }
+.cform__drop.has-file .cform__drop-t { position: relative; z-index: 1; margin-top: auto; padding: calc(6 * var(--px)) calc(12 * var(--px)); border-radius: 99px; background: rgba(0,0,0,.72); }
+.cform__select { position: relative; display: block; }
+.cform__select select {
+  appearance: none; width: 100%; min-height: calc(45.1 * var(--px)); padding: calc(12 * var(--px)) calc(44 * var(--px)) calc(12 * var(--px)) calc(14 * var(--px));
+  background: #1b1b1b; border: 1px solid transparent; border-radius: calc(4 * var(--px)); color: var(--white);
+  font: 400 calc(13 * var(--px)) / 1.3 'Inter', sans-serif; cursor: pointer; transition: border-color .2s, background-color .2s;
+}
+.cform__select select:invalid { color: #535353; }
+.cform__select select option { color: var(--white); background: #1b1b1b; }
+.cform__select select:focus { outline: none; border-color: var(--yellow); background: #202020; }
+.cform__select select[aria-invalid='true'] { border-color: #ff5a4f; }
+.cform__select svg { position: absolute; right: calc(14 * var(--px)); top: 50%; width: calc(18 * var(--px)); height: calc(18 * var(--px)); transform: translateY(-50%); color: #a6aea3; pointer-events: none; transition: transform .25s; }
+.cform__select:focus-within svg { transform: translateY(-50%) rotate(180deg); color: var(--yellow); }
+.cform__actions.is-split { justify-content: space-between; }
+.cform__actions [hidden] { display: none; }
+.cform__actions[hidden] { display: none; }
+
+/* ---------- Community page: scatter → stack (pinned) ---------- */
+.cpage { overflow: hidden; }
+.cpage__stage { position: absolute; inset: 0; perspective: calc(1800 * var(--px)); transform-style: preserve-3d; z-index: 2; }
+.cpage__title { z-index: 1; }
+.cpage .card, .cdeck .card { will-change: transform; }
+.cpage .card__title, .cdeck .card__title { top: auto; bottom: calc(64 * var(--px)); left: calc(46 * var(--px)); margin-top: 0; }
+.cpage .card__no, .cdeck .card__no { left: calc(46 * var(--px)); top: calc(62 * var(--px)); margin-top: 0; }
+
+/* ---------- Community page: deck + list ---------- */
+.cdeck { background: var(--ink); color: var(--white); }
+.cdeck__stack { position: absolute; left: calc(739 * var(--px)); top: calc(98 * var(--px)); width: calc(443 * var(--px)); height: calc(492 * var(--px)); perspective: calc(1800 * var(--px)); }
+.cdeck__stack .card { left: 0; top: 0; }
+.clist { list-style: none; margin: 0; padding: 0; }
+.clist__item {
+  position: absolute; left: calc(581 * var(--px)); top: calc(var(--y) * var(--px));
+  width: calc(884 * var(--px)); height: calc(60 * var(--px)); display: block; text-align: left; color: var(--white);
+  cursor: pointer;
+}
+.clist__no { position: absolute; left: 0; top: 0; margin-top: 0; font-weight: 700; opacity: .55; transition: opacity .3s; }
+.clist__name {
+  position: absolute; left: calc(167 * var(--px)); top: calc(-13 * var(--px)); margin-top: 0;
+  font-weight: 700; color: #8a8a8a; transition: color .35s, letter-spacing .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.clist__item:hover .clist__name, .clist__item:focus-visible .clist__name { color: var(--white); transform: translateX(calc(16 * var(--px))); }
+.clist__item.is-on .clist__name { color: var(--white); font-weight: 800; }
+.clist__item.is-on .clist__no { opacity: 1; }
+.clist__item:focus-visible { outline: none; }
+.clist__item:focus-visible .clist__name { text-decoration: underline; text-underline-offset: .1em; text-decoration-thickness: .04em; }

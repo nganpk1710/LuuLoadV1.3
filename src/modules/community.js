@@ -42,7 +42,7 @@ export function initCommunity(ctx) {
     card.addEventListener('click', () => setFlip(card, !card.classList.contains('is-flipped')));
   });
 
-  if (reduced) return;
+  if (reduced || sec.hasAttribute('data-cscatter')) return; // community page drives its own motion
 
   // Cards enter
   gsap.set(cards, { y: 120 * ctx.u(), autoAlpha: 0 });

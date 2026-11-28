@@ -88,35 +88,92 @@ export function initPages(ctx) {
   initForm(ctx);
 }
 
-// ---------- Contact form: 2 steps, client-side validation, success state ----------
+// ---------- Contact form: creatives (2 steps) / clients (1 step), validation, success state ----------
 function initForm(ctx) {
   const form = document.querySelector('[data-form]');
   if (!form) return;
-  const { gsap, reduced } = ctx;
-  const steps = [...form.querySelectorAll('[data-step]')];
+  const { gsap, ScrollTrigger, reduced } = ctx;
+  const section = form.closest('.cform');
+  const panels = Object.fromEntries([...form.querySelectorAll('[data-panel]')].map((p) => [p.dataset.panel, p]));
+  const chipsBar = form.querySelector('[data-chips]');
   const chips = [...form.querySelectorAll('[data-chip]')];
+  const actions = form.querySelector('[data-actions]');
   const back = form.querySelector('[data-back]');
   const submit = form.querySelector('[data-submit]');
   const err = form.querySelector('[data-err]');
   const done = form.querySelector('[data-done]');
+  const purposeGroup = form.querySelector('[role=radiogroup]');
+  let flow = 'creatives';
   let step = 1;
+  const key = () => (flow === 'clients' ? 'clients' : `creatives-${step}`);
 
-  const show = (n) => {
-    step = n;
-    steps.forEach((s) => (s.hidden = +s.dataset.step !== n));
-    chips.forEach((c) => c.classList.toggle('is-on', +c.dataset.chip === n));
-    back.hidden = n !== 2;
-    err.hidden = true;
-    const cur = steps.find((s) => +s.dataset.step === n);
-    if (!reduced) gsap.fromTo(cur, { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: 'power3.out' });
-    cur.querySelector('input:not([type=radio]), textarea')?.focus({ preventScroll: true });
+  // The card is absolutely positioned, so the section grows with it.
+  const fit = () => {
+    const px = parseFloat(getComputedStyle(document.documentElement).fontSize) / 100;
+    const need = form.offsetTop + form.offsetHeight + 120 * px;
+    section.style.minHeight = `${Math.max(need, 1088 * px)}px`;
+    ScrollTrigger?.refresh();
   };
 
+  const render = (dir = 1, focus = true) => {
+    const k = key();
+    Object.entries(panels).forEach(([n, p]) => (p.hidden = n !== k));
+    chipsBar.hidden = flow === 'clients';
+    purposeGroup.hidden = flow === 'creatives' && step === 2;
+    chips.forEach((c) => c.classList.toggle('is-on', +c.dataset.chip === step));
+    back.hidden = !(flow === 'creatives' && step === 2);
+    actions.classList.toggle('is-split', !back.hidden);
+    err.hidden = true;
+    const cur = panels[k];
+    if (!reduced) gsap.fromTo(cur, { autoAlpha: 0, x: 24 * dir }, { autoAlpha: 1, x: 0, duration: 0.45, ease: 'power3.out' });
+    if (focus) cur.querySelector('input:not([type=radio]):not([type=file]), textarea')?.focus({ preventScroll: true });
+    fit();
+  };
+
+  form.querySelectorAll('input[name=purpose]').forEach((r) =>
+    r.addEventListener('change', () => { flow = r.value; step = 1; render(1, false); })
+  );
+
+  // Upload: drag & drop + preview, type/size check.
+  const drop = form.querySelector('[data-drop]');
+  const file = form.querySelector('[data-file]');
+  const dropT = form.querySelector('[data-drop-t]');
+  const preview = form.querySelector('[data-preview]');
+  const MAX = 10 * 1024 * 1024;
+  const dropText = dropT.textContent;
+  const setFile = (f) => {
+    drop.setAttribute('aria-invalid', 'false');
+    if (!f) return;
+    if (!/^image\/(png|jpe?g|webp)$/.test(f.type) || f.size > MAX) {
+      drop.classList.remove('has-file'); preview.hidden = true; file.value = '';
+      dropT.textContent = f.size > MAX ? 'File quá 10MB, bạn chọn file nhẹ hơn nhé.' : 'Chỉ nhận PNG, JPG hoặc WEBP.';
+      drop.setAttribute('aria-invalid', 'true');
+      return;
+    }
+    const url = URL.createObjectURL(f);
+    preview.src = url; preview.hidden = false; preview.onload = () => URL.revokeObjectURL(url);
+    drop.classList.add('has-file');
+    dropT.textContent = f.name;
+    if (!reduced) gsap.fromTo(preview, { scale: 1.08, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'power3.out' });
+  };
+  file.addEventListener('change', () => setFile(file.files[0]));
+  ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('is-over')));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const f = e.dataTransfer.files[0];
+    if (!f) return;
+    try { const dt = new DataTransfer(); dt.items.add(f); file.files = dt.files; } catch (_) {}
+    setFile(f);
+  });
+  void dropText;
+
   const validate = (scope) => {
-    const fields = [...scope.querySelectorAll('input[required], textarea[required]')];
+    const fields = [...scope.querySelectorAll('input[required], textarea[required], select[required]')];
     let first = null;
     fields.forEach((f) => {
-      const ok = f.value.trim() !== '' && (f.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()));
+      const v = f.value.trim();
+      const ok = v !== '' && (f.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
       f.setAttribute('aria-invalid', ok ? 'false' : 'true');
       if (!ok && !first) first = f;
     });
@@ -125,6 +182,7 @@ function initForm(ctx) {
       err.hidden = false;
       first.focus();
       if (!reduced) gsap.fromTo(first, { x: -6 }, { x: 0, duration: 0.4, ease: 'elastic.out(1, 0.3)' });
+      fit();
       return false;
     }
     err.hidden = true;
@@ -132,18 +190,18 @@ function initForm(ctx) {
   };
 
   form.addEventListener('input', (e) => e.target.getAttribute('aria-invalid') === 'true' && e.target.setAttribute('aria-invalid', 'false'));
-  back.addEventListener('click', () => show(1));
+  form.addEventListener('change', (e) => e.target.tagName === 'SELECT' && e.target.setAttribute('aria-invalid', 'false'));
+  back.addEventListener('click', () => { step = 1; render(-1); });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const cur = steps.find((s) => +s.dataset.step === step);
-    if (!validate(cur)) return;
-    if (step === 1) return show(2);
+    if (!validate(panels[key()])) return;
+    if (flow === 'creatives' && step === 1) { step = 2; return render(1); }
     // No backend in the demo: keep the data client-side and show the thank-you state.
-    steps.forEach((s) => (s.hidden = true));
-    form.querySelector('.cform__steps').hidden = true;
-    submit.hidden = true;
-    back.hidden = true;
+    Object.values(panels).forEach((p) => (p.hidden = true));
+    chipsBar.hidden = true; purposeGroup.hidden = true; actions.hidden = true;
     done.hidden = false;
     if (!reduced) gsap.from(done.children, { autoAlpha: 0, y: 20, duration: 0.6, stagger: 0.1, ease: 'power3.out' });
+    fit();
   });
+  render(1, false);
 }
