@@ -55,25 +55,32 @@ export function initPages(ctx) {
   // ---------- About: keyword after DESIGN — ECOSYSTEM → CREATIVITY → PLAYFUL → TALENTED ----------
   const kw = document.querySelector('[data-kw]');
   if (kw && !reduced) {
+    // Letter-by-letter roll like the reference (no blur): old letters leave
+    // upward left → right, new letters rise in right behind them.
     const words = [...kw.children];
+    words.forEach((w) => {
+      w.innerHTML = [...w.textContent].map((c) => `<span class="kw__l">${c}</span>`).join('');
+    });
+    const letters = words.map((w) => [...w.children]);
     let i = 0;
     const fit = (w) => (kw.style.width = `${w.offsetWidth}px`);
     fit(words[0]);
-    gsap.set(words.slice(1), { yPercent: 105 });
-    words.forEach((w) => (w.style.transform = ''));
-    gsap.set(words.slice(1), { yPercent: 105 });
-    // a new word every ~0.9s: 0.65s transition + 0.25s hold
-    const HOLD = 0.25;
+    words.slice(1).forEach((w, k) => gsap.set(letters[k + 1], { yPercent: 110 }));
+    const HOLD = 0.55; // ~1.1s from one word to the next
     const step = () => {
-      const cur = words[i];
+      const cur = i;
       i = (i + 1) % words.length;
-      const next = words[i];
-      gsap.timeline({ onComplete: () => gsap.delayedCall(HOLD, step) })
-        .to(cur, { yPercent: -105, duration: 0.45, ease: 'power3.in' })
-        .fromTo(next, { yPercent: 105 }, { yPercent: 0, duration: 0.5, ease: 'expo.out' }, 0.15)
-        .to(kw, { width: next.offsetWidth, duration: 0.55, ease: 'expo.inOut' }, 0.05);
+      const out = letters[cur];
+      const inn = letters[i];
+      // never clip a letter: widen first, narrow only after the new word lands
+      const wNew = words[i].offsetWidth;
+      const wide = Math.max(wNew, words[cur].offsetWidth);
+      kw.style.width = `${wide}px`;
+      gsap.timeline({ onComplete: () => { kw.style.width = `${wNew}px`; gsap.delayedCall(HOLD, step); } })
+        .to(out, { yPercent: -110, duration: 0.32, ease: 'power3.in', stagger: 0.025 })
+        .fromTo(inn, { yPercent: 110 }, { yPercent: 0, duration: 0.42, ease: 'expo.out', stagger: 0.025 }, 0.12);
     };
-    gsap.delayedCall(1.2, step);
+    gsap.delayedCall(0.5, step); // start right away on arrival
     window.addEventListener('resize', () => fit(words[i]));
   }
 

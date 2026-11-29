@@ -186,8 +186,12 @@
 .cpage .card--mini .card__title { left: calc(57 * var(--px)); bottom: calc(68 * var(--px)); white-space: nowrap; }
 
 /* About: rotating keyword after DESIGN (reveal move up) */
-.kw { position: relative; display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; }
+.kw { position: relative; display: inline-block; vertical-align: top; white-space: nowrap;
+  /* clip to the cap band only (fs 240 / lh 200: cap top .097em, bottom gap .117em) so rolling letters never overlap the line above */
+  clip-path: inset(.075em -.05em .095em -.05em); }
 .kw__w { display: inline-block; }
+.kw__l { display: inline-block; will-change: transform; }
+.kw { transition: width .35s cubic-bezier(.65,0,.35,1); }
 .kw__w:not(:first-child) { position: absolute; left: 0; top: 0; }
 /* About marks: each mark is a mask, its svg rises inside it */
 .amark { clip-path: inset(-3%); }
