@@ -62,17 +62,18 @@ export function initPages(ctx) {
     gsap.set(words.slice(1), { yPercent: 105 });
     words.forEach((w) => (w.style.transform = ''));
     gsap.set(words.slice(1), { yPercent: 105 });
-    const HOLD = 2;
+    // a new word every ~0.9s: 0.65s transition + 0.25s hold
+    const HOLD = 0.25;
     const step = () => {
       const cur = words[i];
       i = (i + 1) % words.length;
       const next = words[i];
       gsap.timeline({ onComplete: () => gsap.delayedCall(HOLD, step) })
-        .to(cur, { yPercent: -105, duration: 0.7, ease: 'expo.inOut' })
-        .fromTo(next, { yPercent: 105 }, { yPercent: 0, duration: 0.8, ease: 'expo.out' }, 0.3)
-        .to(kw, { width: next.offsetWidth, duration: 0.8, ease: 'expo.inOut' }, 0.1);
+        .to(cur, { yPercent: -105, duration: 0.45, ease: 'power3.in' })
+        .fromTo(next, { yPercent: 105 }, { yPercent: 0, duration: 0.5, ease: 'expo.out' }, 0.15)
+        .to(kw, { width: next.offsetWidth, duration: 0.55, ease: 'expo.inOut' }, 0.05);
     };
-    gsap.delayedCall(HOLD + 1.2, step);
+    gsap.delayedCall(1.2, step);
     window.addEventListener('resize', () => fit(words[i]));
   }
 
